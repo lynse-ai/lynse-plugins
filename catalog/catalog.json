@@ -1,0 +1,19 @@
+{
+  "catalogVersion": "1.0.0",
+  "updatedAt": "2026-12-23",
+  "plugins": [
+    {
+      "id": "lynse.hello-world",
+      "name": "Hello World",
+      "description": "Minimal L2 sandboxed plugin template demonstrating theme sync and scoped storage.",
+      "manifestPath": "plugins/hello-world/manifest.json"
+    },
+    {
+      "id": "lynse.mail",
+      "name": "Mail (Read-Only)",
+      "description": "Read-only 3-pane mail client supporting Gmail, Outlook, IMAP, and POP3 with selective AI context sync.",
+      "manifestPath": "plugins/mail/manifest.json",
+      "comingSoon": true
+    }
+  ]
+}

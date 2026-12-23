@@ -1,0 +1,12 @@
+{
+  "name": "lynse-plugins",
+  "private": true,
+  "description": "Open plugin specification, TypeScript SDK, developer guide, and reference plugins for Lynse.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "validate": "node scripts/validate-manifests.mjs"
+  }
+}

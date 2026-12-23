@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "lynse.mail",
+  "kind": "app",
+  "version": "0.1.0",
+  "minAppVersion": "1.3.0",
+  "license": "MIT",
+  "name": {
+    "en": "Mail (Read-Only)",
+    "zh-Hans": "邮箱（只读）"
+  },
+  "description": {
+    "en": "Read-only 3-pane mail client supporting Gmail, Outlook, IMAP, and POP3 with selective AI context sync.",
+    "zh-Hans": "只读三栏邮件客户端，支持 Gmail、Outlook、IMAP 与 POP3，按需接入 AI 上下文。"
+  },
+  "category": "integration",
+  "platforms": ["desktop"],
+  "entry": {
+    "type": "sandbox-iframe",
+    "ui": "dist/index.html"
+  },
+  "permissions": [
+    "context:write",
+    "context:exclude",
+    "storage:plugin-scope",
+    "secrets:plugin-scope",
+    "events:subscribe",
+    "connectors:read:gmail",
+    "connectors:read:outlook-mail"
+  ],
+  "contributions": {
+    "sidebarItem": {
+      "key": "mail",
+      "path": "/mail",
+      "labelKey": "mail.nav_title",
+      "icon": "mail"
+    },
+    "settingsSection": {
+      "id": "mail",
+      "order": 300
+    },
+    "contextSource": {
+      "kind": "mail",
+      "idPrefix": "mail:"
+    },
+    "eventSubscriptions": ["theme.changed"]
+  }
+}

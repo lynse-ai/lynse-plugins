@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lynse.dev/schemas/plugin-manifest-v1.json",
+  "title": "Lynse Plugin Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "kind",
+    "version",
+    "minAppVersion",
+    "license",
+    "name",
+    "description",
+    "category",
+    "platforms",
+    "entry",
+    "permissions"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"
+    },
+    "kind": { "enum": ["app", "model"] },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+    },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+    },
+    "license": { "type": "string", "minLength": 1 },
+    "name": { "$ref": "#/$defs/localizedText" },
+    "description": { "$ref": "#/$defs/localizedText" },
+    "category": {
+      "enum": ["transcription", "integration", "assistant", "sync", "tool"]
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["desktop", "web"] }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["sandbox-iframe", "mcp-process", "builtin"] },
+        "ui": { "type": "string", "minLength": 1 },
+        "command": { "type": "string", "minLength": 1 }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(context:write|context:exclude|storage:plugin-scope|secrets:plugin-scope|events:subscribe|network:hosts|connectors:read:[a-z0-9-]+)$"
+      }
+    },
+    "networkAllowlist": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^https://[^/\\s]+$"
+      }
+    },
+    "contributions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sidebarItem": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key", "path", "labelKey", "icon"],
+          "properties": {
+            "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+            "path": { "type": "string", "pattern": "^/[a-z0-9/_-]+$" },
+            "labelKey": { "type": "string", "minLength": 1 },
+            "icon": { "type": "string", "minLength": 1 }
+          }
+        },
+        "settingsSection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+            "order": { "type": "integer", "minimum": 1, "maximum": 10000 }
+          }
+        },
+        "contextSource": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "idPrefix"],
+          "properties": {
+            "kind": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+            "idPrefix": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:$" }
+          }
+        },
+        "eventSubscriptions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["meeting.completed", "theme.changed", "context.excluded"]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "required": ["en"],
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "properties": {
+        "en": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
