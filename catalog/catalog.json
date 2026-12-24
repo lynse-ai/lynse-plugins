@@ -12,8 +12,7 @@
       "id": "lynse.mail",
       "name": "Mail (Read-Only)",
       "description": "Read-only 3-pane mail client supporting Gmail, Outlook, IMAP, and POP3 with selective AI context sync.",
-      "manifestPath": "plugins/mail/manifest.json",
-      "comingSoon": true
+      "manifestPath": "plugins/mail/manifest.json"
     }
   ]
 }
